@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖼️ Image Recognition AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ Image Recognition AI</h1>
+            <p>Upload an image and get instant object detection!</p>
+        </header>
+
+        <!-- Upload Area -->
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <p>
+                Drag & drop your image here<br>
+                or <span class="click-here" id="fileInputLabel">click to browse</span>
+            </p>
+            <input type="file" id="imageInput" accept="image/*" hidden>
+        </div>
+
+        <!-- Image Preview -->
+        <div class="image-preview" id="imagePreview" style="display: none;">
+            <img id="previewImg" alt="Preview">
+            <button class="remove-btn" id="removeImage">❌ Remove</button>
+        </div>
+
+        <!-- Predict Button -->
+        <button class="predict-btn" id="predictBtn" disabled>
+            Predict Objects
+        </button>
+
+        <!-- Loading Spinner (NEW - important improvement) -->
+        <div class="loading" id="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p class="loading-text">Analyzing image...</p>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results" style="display: none;">
+            <h3>🎯 Detection Results</h3>
+            <div id="predictionsList"></div>
+        </div>
+    </div>
+
+    <!-- JS (must be at bottom) -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
